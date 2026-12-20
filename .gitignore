@@ -133,4 +133,6 @@ artifacts/
 
 #Visual Studio
 .vs/
-/BetterPriceSearcher/EmailCredentials.txt
+
+BetterPriceSearcher/EmailCredentials.txt
+CelebrityBetterPriceSearcher/EmailCredentials.txt

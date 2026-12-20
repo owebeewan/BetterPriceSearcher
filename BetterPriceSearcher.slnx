@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="../Utilities/Utilities.csproj" />
-  <Project Path="BetterPriceSearcher/BetterPriceSearcher.csproj" />
+  <Project Path="BetterPriceSearcher/RoyalCaribbeanBetterPriceSearcher.csproj" />
+  <Project Path="CelebrityBetterPriceSearcher/CelebrityBetterPriceSearcher.csproj" Id="858548f3-d3ef-4aa1-a646-5e5ee16bde79" />
 </Solution>
