@@ -16,20 +16,21 @@ var opts = GetOptions(".\\EmailCredentials.txt");
 // process snapshot to delete newly created chrome processes after the program is done
 var service = ChromeDriverService.CreateDefaultService();
 var chromeOptions = DomNavigation.SetChromeOptions();
-chromeOptions.AddArgument("--headless=new");
+//chromeOptions.AddArgument("--headless=new");
 
 using var chrome = new ChromeDriver(service, chromeOptions, commandTimeout: TimeSpan.FromMinutes(3));
 // Scope cleanup to this run's `chromedriver.exe` (and its child `chrome.exe` processes).
 using var processManager = new ProcessManager(service.ProcessId);
 DomNavigation.SetBrowserSize(chrome, chromeOptions);
 
-chrome.Url = "https://www.celebritycruises.com/cruises?search=departurePort%3ABCN%7Cport%3ACAG%7CstartDate%3A2027-09-18%7E2027-09-28&itineraryPanel=EQ10BCN-2975580146\r\n";
+chrome.Url = "https://www.celebritycruises.com/room-selection/type-and-subtype?groupId=EQ10BCN-2975580146&country=USA&cabinClassType=CONCIERGE&category=C&selectedCurrencyCode=USD&packageCode=EQ10M403&sailDate=2027-09-18&shipCode=EQ&ro...\r\n";
 
 try
 {
     Console.WriteLine("Starting cruise scraping...");
     var conciergePrice = ScrapePrices(chrome);
-    if (conciergePrice >= 2269)
+    // I paid 2430 but 2675 is the listed price without discounts
+    if (conciergePrice >= 2675)
     {
         return;
     }
@@ -84,8 +85,8 @@ static int ScrapePrices(ChromeDriver chrome)
 static string GetRoomPrice(ChromeDriver chrome)
 {
     var priceElement = chrome.WaitForElement(
-        By.CssSelector("[data-testid='stateroom-card-CONCIERGE'] [data-testid='stateroom-price'] span"))
-        ?? throw new NoSuchElementException("Concierge stateroom price was not found.");
+        By.CssSelector("[data-testid='room-card-CP'] [data-testid='main-price-amount']"))
+        ?? throw new NoSuchElementException("Price for room-card-CP was not found.");
 
     return priceElement.Text;
 }
